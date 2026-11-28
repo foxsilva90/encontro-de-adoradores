@@ -1,13 +1,13 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 28/11/2026 10:08 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 28/11/2026 18:46 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 23/11 a 29/11/2026
 
 - **Ouvintes únicos:** 19
-- **Sessões de escuta:** 25
-- **Horas ouvidas:** 10.8 h (média de 26 min por sessão)
-- Conexões descartadas (robôs, diretórios, testes < 60s): 50
+- **Sessões de escuta:** 26
+- **Horas ouvidas:** 11.5 h (média de 27 min por sessão)
+- Conexões descartadas (robôs, diretórios, testes < 60s): 51
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
