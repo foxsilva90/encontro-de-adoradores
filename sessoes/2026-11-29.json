@@ -1,0 +1,58 @@
+[
+ {
+  "hash": "14317810c5176a5e383115f277830690",
+  "inicio": 1795921449,
+  "fim": 1795921499,
+  "segundos": 50,
+  "user_agent": "ORB HisBot/26567 (http://onlineradiobox.com/hisbot) Mozilla/5.0 (X11; Linux x86_64) Chrome/64.0.3282.140",
+  "cliente": "Generic Bot (Generic Crawler)",
+  "is_bot": true,
+  "is_mobile": false,
+  "is_browser": false,
+  "cidade": "Montreal (Ville-Marie)",
+  "estado": "Quebec",
+  "pais": "CA"
+ },
+ {
+  "hash": "69c6ee6ee58718ecd79ada8effba72b3",
+  "inicio": 1795921449,
+  "fim": 1795921499,
+  "segundos": 50,
+  "user_agent": "Lavf/60.16.100",
+  "cliente": "ffmpeg , Unknown OS",
+  "is_bot": false,
+  "is_mobile": false,
+  "is_browser": false,
+  "cidade": "Washington D.C.",
+  "estado": "District of Columbia",
+  "pais": "US"
+ },
+ {
+  "hash": "7e46e0ef7b5f13e981bff9c05ff05a29",
+  "inicio": 1795921449,
+  "fim": 1795921499,
+  "segundos": 50,
+  "user_agent": "SimpleRadioFree com.simpleradio.SimpleRadioFree 12.0.1",
+  "cliente": "Unknown Browser 0.00, Unknown OS",
+  "is_bot": false,
+  "is_mobile": false,
+  "is_browser": false,
+  "cidade": "Madrid",
+  "estado": "Madrid",
+  "pais": "ES"
+ },
+ {
+  "hash": "b27769654fbbed10a567699437c0e531",
+  "inicio": 1795921449,
+  "fim": 1795921499,
+  "segundos": 50,
+  "user_agent": "Lavf/60.16.100",
+  "cliente": "ffmpeg , Unknown OS",
+  "is_bot": false,
+  "is_mobile": false,
+  "is_browser": false,
+  "cidade": "Boston",
+  "estado": "Massachusetts",
+  "pais": "US"
+ }
+]
