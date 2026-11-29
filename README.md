@@ -1,21 +1,21 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 29/11/2026 10:28 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 29/11/2026 18:48 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 23/11 a 29/11/2026
 
-- **Ouvintes únicos:** 19
-- **Sessões de escuta:** 27
-- **Horas ouvidas:** 11.9 h (média de 27 min por sessão)
-- Conexões descartadas (robôs, diretórios, testes < 60s): 55
+- **Ouvintes únicos:** 20
+- **Sessões de escuta:** 29
+- **Horas ouvidas:** 12.9 h (média de 27 min por sessão)
+- Conexões descartadas (robôs, diretórios, testes < 60s): 60
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
-| 6 | 2 | 3 | 2 | 8 | 1 | 1 |
+| 6 | 2 | 3 | 2 | 8 | 1 | 2 |
 
-**De onde ouvem:** Frankfurt am Main, Hesse, DE (3); Madrid, Madrid, ES (2); São José do Rio Preto, São Paulo, BR (2); Bordeaux, New Aquitaine, FR (1); Duque de Caxias, Rio de Janeiro, BR (1); São João del Rei, Minas Gerais, BR (1); Disraeli, Quebec, CA (1); São Gonçalo, Rio de Janeiro, BR (1); Rio das Ostras, Rio de Janeiro, BR (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1)
+**De onde ouvem:** Frankfurt am Main, Hesse, DE (3); São Gonçalo, Rio de Janeiro, BR (2); Madrid, Madrid, ES (2); São José do Rio Preto, São Paulo, BR (2); Bordeaux, New Aquitaine, FR (1); Duque de Caxias, Rio de Janeiro, BR (1); São João del Rei, Minas Gerais, BR (1); Disraeli, Quebec, CA (1); Rio das Ostras, Rio de Janeiro, BR (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1)
 
-**Como ouvem:** App / player de rádio (12); Celular (navegador) (5); Computador (navegador) (2)
+**Como ouvem:** App / player de rádio (13); Celular (navegador) (5); Computador (navegador) (2)
 
 ## Semana 16/11 a 22/11/2026
 
