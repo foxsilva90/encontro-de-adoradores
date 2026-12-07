@@ -1,6 +1,21 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 06/12/2026 18:55 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 07/12/2026 00:34 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+
+## Semana 07/12 a 13/12/2026
+
+- **Ouvintes únicos:** 1
+- **Sessões de escuta:** 1
+- **Horas ouvidas:** 0.5 h (média de 31 min por sessão)
+- Conexões descartadas (robôs, diretórios, testes < 60s): 11
+
+| seg | ter | qua | qui | sex | sáb | dom |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**De onde ouvem:** Bordeaux, New Aquitaine, FR (1)
+
+**Como ouvem:** App / player de rádio (1)
 
 ## Semana 30/11 a 06/12/2026
 
