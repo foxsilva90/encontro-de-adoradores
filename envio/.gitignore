@@ -3,3 +3,4 @@ public/app.js
 .vercel
 .env*
 public/admin.js
+public/musicas.js

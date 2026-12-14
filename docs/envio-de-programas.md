@@ -126,3 +126,27 @@ node --test tests/*.test.mjs        # webhook do WhatsApp
 cd envio && npm test                 # link de envio
 uvx --with requests pytest scripts/tests   # publicação e mixagem
 ```
+
+## Envio de músicas (playlist Louvores 24h)
+
+Link: `envio.encontrodeadoradores.com/musicas`. Só pra quem cuida da
+programação musical, com códigos próprios (código de locutor não funciona aqui).
+
+```
+envio/musicas → digita o código → /api/musicas/entrar
+   escolhe várias músicas (até 30, 100 MB cada) → cada uma vai direto pro Blob (musicas/)
+   /api/musicas/publicar dispara o GitHub Actions "subir-musicas.yml"
+GitHub Actions → scripts/subir_musicas.py
+   baixa → título/artista das tags do arquivo (sem tag: nome "Artista - Título")
+   → MP3 é copiado, outros formatos viram MP3 192k → AzuraCast em musicas/louvores/
+   → vincula à playlist "Louvores 24h" (nada sai da playlist)
+```
+
+- Música já existente (mesmo artista e título) não sobe de novo: só garante
+  que está na playlist.
+- Se uma música falhar, as outras sobem; o workflow fica vermelho e o log
+  diz qual falhou.
+- O cron do VPS (`azuracast_reorder.py`) puxa as músicas novas pra tocar logo.
+- Códigos na variável `CODIGOS_MUSICAS` do projeto envio-programas:
+  `{"FELIPE-XXXXXXXX": "Felipe", "ANDERSON-YYYYYYYY": "Anderson"}`. Pra trocar
+  um código, edite a variável e faça redeploy.

@@ -1,0 +1,45 @@
+name: Rádio — Subir músicas para a playlist de louvores
+
+# Disparado pelo link de músicas (envio/api/musicas/publicar.js). Sobe as
+# músicas pro AzuraCast e coloca na playlist Louvores 24h (scripts/subir_musicas.py).
+on:
+  workflow_dispatch:
+    inputs:
+      musicas:
+        description: 'JSON [{"url": "...", "nome": "arquivo.mp3"}] com os arquivos no Vercel Blob'
+        required: true
+      enviado_por:
+        description: 'Quem enviou'
+        required: false
+        default: ''
+
+# Um envio por vez: dois envios da mesma música não sobem em dobro.
+concurrency:
+  group: subir-musicas
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Instalar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Subir músicas
+        working-directory: scripts
+        env:
+          # Inputs via env (nunca interpolados direto no shell).
+          MUSICAS: ${{ inputs.musicas }}
+          ENVIADO_POR: ${{ inputs.enviado_por }}
+          AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
+          AZURACAST_BASE_URL: ${{ secrets.AZURACAST_BASE_URL }}
+          AZURACAST_STATION: ${{ secrets.AZURACAST_STATION }}
+        run: python subir_musicas.py

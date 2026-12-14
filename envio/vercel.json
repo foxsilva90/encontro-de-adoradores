@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "crons": [{ "path": "/api/limpar", "schedule": "0 7 * * *" }],
+  "rewrites": [{ "source": "/musicas", "destination": "/musicas.html" }],
   "headers": [
     {
       "source": "/(.*)",
