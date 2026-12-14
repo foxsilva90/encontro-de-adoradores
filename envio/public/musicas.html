@@ -76,6 +76,7 @@
     .status { margin-top: 12px; text-align: center; color: var(--ts); }
     .msg { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-weight: 600; }
     .msg.err { background: rgba(248,81,73,.12); color: var(--err); }
+    .msg.warn { background: rgba(245,163,36,.12); color: var(--orange); }
     .done { text-align: center; }
     .done .icon { font-size: 3rem; }
     .done h2 { font-family: 'Raleway', sans-serif; margin: 8px 0; }
@@ -122,6 +123,8 @@
         </label>
         <p class="hint">O nome e o artista vêm das informações do arquivo. Se o arquivo não tiver, uso o nome dele: deixe no formato <strong>Artista - Nome da música</strong>.</p>
         <ul class="list" id="file-list" hidden></ul>
+        <p class="hint" id="count" hidden></p>
+        <div class="msg warn" id="limit-msg" role="status" hidden></div>
         <div class="bar" id="bar" hidden><div id="bar-fill"></div></div>
         <div class="status" id="status" aria-live="polite"></div>
         <div class="msg err" id="file-error" role="alert" hidden></div>

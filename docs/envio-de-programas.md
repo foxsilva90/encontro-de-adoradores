@@ -134,7 +134,7 @@ programação musical, com códigos próprios (código de locutor não funciona 
 
 ```
 envio/musicas → digita o código → /api/musicas/entrar
-   escolhe várias músicas (até 30, 100 MB cada) → cada uma vai direto pro Blob (musicas/)
+   escolhe várias músicas (até 50, 100 MB cada) → cada uma vai direto pro Blob (musicas/)
    /api/musicas/publicar dispara o GitHub Actions "subir-musicas.yml"
 GitHub Actions → scripts/subir_musicas.py
    baixa → título/artista das tags do arquivo (sem tag: nome "Artista - Título")

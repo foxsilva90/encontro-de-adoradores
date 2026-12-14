@@ -7,11 +7,12 @@ const $ = (id) => document.getElementById(id);
 const steps = { code: $('step-code'), file: $('step-file'), done: $('step-done') };
 
 let codigo = '';
-let maxMusicas = 30;
+let maxMusicas = 50;
 let maxBytes = 100 * 1024 * 1024;
 /** @type {{file: File, status: 'fila' | 'enviando' | 'ok' | 'erro', url?: string}[]} */
 let items = [];
 let uploading = false;
+let leftOut = 0; // músicas que não couberam no lote
 
 function show(step) {
   Object.entries(steps).forEach(([name, el]) => { el.hidden = name !== step; });
@@ -73,6 +74,7 @@ function renderList() {
       remove.setAttribute('aria-label', `Tirar ${item.file.name}`);
       remove.addEventListener('click', () => {
         items = items.filter((_, j) => j !== i);
+        leftOut = 0;
         renderList();
       });
       side.append(remove);
@@ -82,7 +84,21 @@ function renderList() {
     li.append(name, side);
     list.append(li);
   });
+  renderLimit();
   $('send-btn').disabled = uploading || !items.length;
+}
+
+/** Contador do lote e aviso quando chega no máximo. */
+function renderLimit() {
+  $('count').hidden = !items.length;
+  $('count').textContent = `${items.length} de ${maxMusicas} músicas neste lote`;
+  const full = items.length >= maxMusicas;
+  const resto = leftOut === 1 ? '1 música ficou de fora' : `${leftOut} músicas ficaram de fora`;
+  $('limit-msg').hidden = !full;
+  $('limit-msg').textContent = !full ? ''
+    : `⚠️ Lote cheio: ${maxMusicas} músicas é o máximo por envio. `
+      + (leftOut ? `${resto}; envie estas e depois mande o resto num novo lote.`
+        : 'Envie estas e mande as próximas num novo lote.');
 }
 
 function addFiles(fileList) {
@@ -96,10 +112,8 @@ function addFiles(fileList) {
   }
   const room = maxMusicas - items.length;
   items = [...items, ...novos.slice(0, Math.max(room, 0))];
-  const avisos = [];
-  if (tooBig.length) avisos.push(`Maior que ${formatSize(maxBytes)}: ${tooBig.join(', ')}.`);
-  if (novos.length > room) avisos.push(`Só cabem ${maxMusicas} músicas por envio; mande o resto depois.`);
-  showError($('file-error'), avisos.join(' '));
+  leftOut = Math.max(novos.length - Math.max(room, 0), 0);
+  showError($('file-error'), tooBig.length ? `Maior que ${formatSize(maxBytes)}: ${tooBig.join(', ')}.` : '');
   renderList();
 }
 
@@ -168,6 +182,7 @@ async function sendAll() {
 
 function resetFileStep() {
   items = [];
+  leftOut = 0;
   $('arquivos').value = '';
   $('bar').hidden = true;
   $('status').textContent = '';

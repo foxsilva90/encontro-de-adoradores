@@ -7,7 +7,7 @@ import { normalizeCode, MIN_CODE_LENGTH, MAX_CODE_LENGTH } from './_locutores.js
 
 export const MUSIC_PREFIX = 'musicas/';
 export const MAX_MUSIC_BYTES = 100 * 1024 * 1024;
-export const MAX_MUSICAS_POR_ENVIO = 30;
+export const MAX_MUSICAS_POR_ENVIO = 50;
 export const MAX_NOME_LENGTH = 200;
 export const MUSIC_CONTENT_TYPES = ['audio/*', 'application/octet-stream'];
 

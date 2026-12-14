@@ -29,7 +29,7 @@ import publicar_programa as pp
 
 MUSIC_DIR = "musicas/louvores"
 DEFAULT_PLAYLIST = "Louvores 24h"
-MAX_MUSICAS = 30
+MAX_MUSICAS = 50
 MAX_NOME = 200
 MAX_SLUG = 120
 TRACK_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*[-._)]\s*")
