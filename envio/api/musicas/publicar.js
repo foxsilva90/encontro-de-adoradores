@@ -35,7 +35,11 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         ref: WORKFLOW_REF,
-        inputs: { musicas: JSON.stringify(parsed.musicas), enviado_por: nome, artista: artista.artista },
+        inputs: {
+          // Artista vai dentro da lista: o workflow atual só aceita musicas/enviado_por.
+          musicas: JSON.stringify(parsed.musicas.map((m) => ({ ...m, artista: artista.artista }))),
+          enviado_por: nome,
+        },
       }),
     },
   );

@@ -13,7 +13,7 @@ URL = "https://abc123.public.blob.vercel-storage.com/musicas/aline-barros-AbC.mp
 
 def test_parse_items_aceita_lista_valida_e_limpa_nome():
     raw = json.dumps([{"url": URL, "nome": "  Aline Barros - Ressuscita-me.mp3 "}])
-    assert sm.parse_items(raw) == [{"url": URL, "nome": "Aline Barros - Ressuscita-me.mp3"}]
+    assert sm.parse_items(raw) == [{"url": URL, "nome": "Aline Barros - Ressuscita-me.mp3", "artista": ""}]
 
 
 @pytest.mark.parametrize("raw", [

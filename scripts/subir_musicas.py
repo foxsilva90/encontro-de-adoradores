@@ -14,10 +14,11 @@ só garante que ela está na playlist. Numeral de cópia no fim do título
 música. A página já avisa e exclui antes do envio; aqui é a rede de segurança.
 
 Variáveis de ambiente:
-- MUSICAS          : JSON [{"url": "...", "nome": "arquivo original.mp3"}, ...]
+- MUSICAS          : JSON [{"url": "...", "nome": "arquivo original.mp3",
+                     "artista": "nome digitado na página"}, ...]
 - ENVIADO_POR      : quem enviou (só pro log)
-- ARTISTA          : artista digitado na página (obrigatório); vale pra
-                     todas do lote e sobrescreve o artista das tags
+- ARTISTA          : alternativa ao artista de cada item de MUSICAS
+                     (obrigatório de um jeito ou de outro)
 - PLAYLIST_MUSICAS : nome da playlist (padrão: Louvores 24h)
 - AZURACAST_API_KEY, AZURACAST_BASE_URL, AZURACAST_STATION
 """
@@ -65,7 +66,8 @@ def parse_items(raw):
         nome = str(item.get("nome") or "").strip()[:MAX_NOME]
         if not is_music_blob_url(url) or not nome:
             raise ValueError(f"Item inválido em MUSICAS: {nome or url}")
-        items.append({"url": url, "nome": nome})
+        artista = str(item.get("artista") or "").strip()[:100]
+        items.append({"url": url, "nome": nome, "artista": artista})
     return items
 
 
@@ -192,7 +194,7 @@ def upload_all(items, base_url, api_key, station, existing, artista_lote=""):
     with tempfile.TemporaryDirectory() as tmp:
         for index, item in enumerate(items):
             try:
-                mp3, tags = prepare(item, tmp, index, artista_lote)
+                mp3, tags = prepare(item, tmp, index, item.get('artista') or artista_lote)
                 filename = target_filename(*tags)
                 path = f"{MUSIC_DIR}/{filename}"
                 ja = find_existing(tags[0], tags[1], existing.values())
@@ -224,8 +226,8 @@ def main():
     [playlist_id] = pp.find_playlist_ids(playlists, [playlist_name])
 
     artista_lote = (os.environ.get("ARTISTA") or "").strip()[:100]
-    if not artista_lote:
-        raise ValueError("ARTISTA é obrigatório: nome do artista digitado na página")
+    if not artista_lote and not all(item.get("artista") for item in items):
+        raise ValueError("Nome do artista é obrigatório (campo da página de envio)")
     existing = files_by_path(base_url, api_key, station)
     enviadas, repetidas, falhas = upload_all(
         items, base_url, api_key, station, dict(existing), artista_lote)
