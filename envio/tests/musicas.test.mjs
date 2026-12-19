@@ -7,6 +7,7 @@ import {
   isMusicUploadPath,
   isMusicBlobUrl,
   parseMusicItems,
+  parseArtista,
   MAX_MUSICAS_POR_ENVIO,
 } from '../api/_musicas.js';
 import { isAllowedUploadPath } from '../api/_locutores.js';
@@ -66,4 +67,13 @@ test('parseMusicItems recusa lista vazia, grande demais ou com item ruim', () =>
   assert.ok(parseMusicItems([{ url: 'https://evil.com/musicas/a.mp3', nome: 'a.mp3' }]).error);
   assert.ok(parseMusicItems([{ url: URL_OK, nome: '  ' }]).error);
   assert.ok(parseMusicItems([null]).error);
+});
+
+test('parseArtista exige o nome do artista do lote', () => {
+  assert.deepEqual(parseArtista('  Anderson   Gustavo '), { artista: 'Anderson Gustavo' });
+  assert.ok(parseArtista('').error);
+  assert.ok(parseArtista('   ').error);
+  assert.ok(parseArtista(undefined).error);
+  assert.ok(parseArtista(3).error);
+  assert.ok(parseArtista('x'.repeat(101)).error);
 });

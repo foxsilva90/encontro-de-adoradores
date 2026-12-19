@@ -9,11 +9,15 @@ outros formatos viram MP3 192k -> sobe pro AzuraCast em musicas/louvores/.
 No fim, vincula todas à playlist. Nada sai da playlist: música só entra.
 
 Música que já está na biblioteca (mesmo artista e título) não sobe de novo:
-só garante que ela está na playlist.
+só garante que ela está na playlist. Numeral de cópia no fim do título
+("Eu Confio Em Ti 2" havendo "Eu Confio Em Ti") também conta como a mesma
+música. A página já avisa e exclui antes do envio; aqui é a rede de segurança.
 
 Variáveis de ambiente:
 - MUSICAS          : JSON [{"url": "...", "nome": "arquivo original.mp3"}, ...]
 - ENVIADO_POR      : quem enviou (só pro log)
+- ARTISTA          : artista digitado na página (obrigatório); vale pra
+                     todas do lote e sobrescreve o artista das tags
 - PLAYLIST_MUSICAS : nome da playlist (padrão: Louvores 24h)
 - AZURACAST_API_KEY, AZURACAST_BASE_URL, AZURACAST_STATION
 """
@@ -23,6 +27,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from urllib.parse import urlparse
 
 import publicar_programa as pp
@@ -74,12 +79,60 @@ def tags_from_filename(nome):
     return base, ""
 
 
-def choose_tags(file_tags, nome):
-    """Tag do arquivo vale mais; o que faltar vem do nome do arquivo."""
+def choose_tags(file_tags, nome, artista_lote=""):
+    """Tag do arquivo vale mais; o que faltar vem do nome do arquivo.
+    Artista digitado na página sobrescreve o do arquivo pra todo o lote."""
     name_title, name_artist = tags_from_filename(nome)
     title = (file_tags.get("title") or "").strip() or name_title
-    artist = (file_tags.get("artist") or "").strip() or name_artist
+    artist = (artista_lote or "").strip() or (file_tags.get("artist") or "").strip() or name_artist
     return title, artist
+
+
+def normalize_text(text):
+    """Minúsculas, sem acento, sem pontuação, espaços únicos."""
+    decomposed = unicodedata.normalize("NFKD", str(text or ""))
+    plain = "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", plain)).strip()
+
+
+# Numeral de cópia no fim do título: "Eu Confio Em Ti 2", "... - 02",
+# "... (2)", "...Ti2". Só conta se o título sem o numeral tiver pelo menos
+# duas palavras ("Salmo 68" não vira "Salmo").
+NUMERAL_FINAL_RE = re.compile(r"^(.*?[a-z])\s*(?:-\s*|\(\s*)?(\d{1,2})\)?$")
+
+
+def title_parts(title):
+    full = normalize_text(title)
+    match = NUMERAL_FINAL_RE.match(full)
+    if match and len(match.group(1).strip().split()) >= 2 and int(match.group(2)) >= 1:
+        return full, match.group(1).strip(), True
+    return full, full, False
+
+
+def is_same_song(title_a, artist_a, title_b, artist_b):
+    """Mesma música? Artista igual (desconhecido de um lado: vale o título)
+    e título igual, contando numeral final como cópia quando existe a
+    versão sem numeral ou com outro numeral."""
+    norm_a, norm_b = normalize_text(artist_a), normalize_text(artist_b)
+    if norm_a and norm_b and norm_a != norm_b:
+        return False
+    full_a, base_a, numeral_a = title_parts(title_a)
+    full_b, base_b, numeral_b = title_parts(title_b)
+    if not full_a or not full_b:
+        return False
+    if full_a == full_b:
+        return True
+    return base_a == base_b and (numeral_a or numeral_b)
+
+
+def find_existing(title, artist, files):
+    """Arquivo da biblioteca que já é essa música, ou None."""
+    for media in files:
+        if not media:
+            continue
+        if is_same_song(title, artist, media.get("title"), media.get("artist")):
+            return media
+    return None
 
 
 def target_filename(title, artist):
@@ -119,12 +172,12 @@ def link_to_playlist(base_url, api_key, station, media, playlist_id, tags=None):
     pp.api_request("PUT", base_url, api_key, f"/station/{station}/file/{media['id']}", json=body)
 
 
-def prepare(item, tmp, index):
+def prepare(item, tmp, index, artista_lote=""):
     """Baixa e converte. @returns (caminho do mp3, (título, artista))"""
     src = os.path.join(tmp, f"src-{index}")
     mp3 = os.path.join(tmp, f"musica-{index}.mp3")
     pp.download_url(item["url"], src)
-    tags = choose_tags(read_tags(src), item["nome"])
+    tags = choose_tags(read_tags(src), item["nome"], artista_lote)
     if not tags[0]:
         raise ValueError("sem título")
     pp.prepare_as_is(src, mp3, *tags)
@@ -132,22 +185,24 @@ def prepare(item, tmp, index):
     return mp3, tags
 
 
-def upload_all(items, base_url, api_key, station, existing):
+def upload_all(items, base_url, api_key, station, existing, artista_lote=""):
     """Sobe o que ainda não está na biblioteca.
     @returns (enviadas: [(path, tags)], repetidas: [(path, tags)], falhas: [nome])"""
     enviadas, repetidas, falhas = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
         for index, item in enumerate(items):
             try:
-                mp3, tags = prepare(item, tmp, index)
+                mp3, tags = prepare(item, tmp, index, artista_lote)
                 filename = target_filename(*tags)
                 path = f"{MUSIC_DIR}/{filename}"
-                if path in existing:
+                ja = find_existing(tags[0], tags[1], existing.values())
+                if ja or path in existing:
                     print(f"Já existia: {tags[1]} - {tags[0]}")
-                    repetidas.append((path, tags))
+                    repetidas.append(((ja or {}).get("path") or path, tags))
                     continue
                 pp.upload_in_chunks(base_url, api_key, station, MUSIC_DIR, filename, mp3)
-                existing[path] = None  # duas iguais no mesmo envio: a 2ª vira repetida
+                # duas iguais no mesmo envio: a 2ª vira repetida
+                existing[path] = {"path": path, "title": tags[0], "artist": tags[1]}
                 os.remove(mp3)
                 print(f"Subiu: {tags[1]} - {tags[0]} ({path})")
                 enviadas.append((path, tags))
@@ -168,8 +223,12 @@ def main():
     playlists = pp.api_request("GET", base_url, api_key, f"/station/{station}/playlists")
     [playlist_id] = pp.find_playlist_ids(playlists, [playlist_name])
 
+    artista_lote = (os.environ.get("ARTISTA") or "").strip()[:100]
+    if not artista_lote:
+        raise ValueError("ARTISTA é obrigatório: nome do artista digitado na página")
     existing = files_by_path(base_url, api_key, station)
-    enviadas, repetidas, falhas = upload_all(items, base_url, api_key, station, dict(existing))
+    enviadas, repetidas, falhas = upload_all(
+        items, base_url, api_key, station, dict(existing), artista_lote)
 
     library = files_by_path(base_url, api_key, station)
     for path, tags in enviadas + repetidas:

@@ -134,16 +134,32 @@ programação musical, com códigos próprios (código de locutor não funciona 
 
 ```
 envio/musicas → digita o código → /api/musicas/entrar
-   escolhe várias músicas (até 50, 100 MB cada) → cada uma vai direto pro Blob (musicas/)
+   digita o nome do artista (obrigatório; sem ele o botão de enviar não libera)
+   escolhe várias músicas (até 50, 100 MB cada)
+   a página lê título/artista de cada arquivo e confere no catálogo da rádio
+   (/api/musicas/catalogo): música já cadastrada é avisada e fica fora do envio
+   as demais vão direto pro Blob (musicas/)
    /api/musicas/publicar dispara o GitHub Actions "subir-musicas.yml"
 GitHub Actions → scripts/subir_musicas.py
-   baixa → título/artista das tags do arquivo (sem tag: nome "Artista - Título")
+   baixa → título das tags do arquivo (sem tag: nome "Artista - Título");
+   artista é o digitado na página, pra todas do lote
    → MP3 é copiado, outros formatos viram MP3 192k → AzuraCast em musicas/louvores/
    → vincula à playlist "Louvores 24h" (nada sai da playlist)
 ```
 
 - Música já existente (mesmo artista e título) não sobe de novo: só garante
-  que está na playlist.
+  que está na playlist. Numeral de cópia no fim do título também conta como
+  a mesma música ("Eu Confio Em Ti 2" havendo "Eu Confio Em Ti" é duplicada
+  e fica fora), tanto no aviso da página quanto na conferência do workflow.
+  Numeral que faz parte do título não some ("Salmo 23" ≠ "Salmo 68").
+- O nome do artista é obrigatório e vale pra todas as músicas do lote,
+  substituindo o artista gravado no arquivo (que já veio errado, ex.:
+  "andersontpj"). Sem artista, a página não libera o envio e a API recusa.
+- Pra conferência de duplicadas na página, o projeto envio-programas precisa
+  das variáveis `AZURACAST_BASE_URL`, `AZURACAST_API_KEY` e `AZURACAST_STATION`
+  (as mesmas dos secrets do GitHub; a chave nunca vai pro navegador). Sem
+  elas, a página avisa que não conseguiu conferir e o workflow continua
+  barrando duplicada na publicação.
 - Se uma música falhar, as outras sobem; o workflow fica vermelho e o log
   diz qual falhou.
 - O cron do VPS (`azuracast_reorder.py`) puxa as músicas novas pra tocar logo.

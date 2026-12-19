@@ -63,3 +63,28 @@ def test_link_to_playlist_soma_playlist_sem_tirar_as_outras(monkeypatch):
     sm.link_to_playlist("b", "k", 1, {"id": 9, "playlists": [{"id": 2}]}, 2)
     assert calls[0][1]["json"] == {"playlists": [5, 2], "title": "T", "artist": "A"}
     assert calls[1][1]["json"] == {"playlists": [2]}
+
+
+def test_choose_tags_artista_do_lote_sobrescreve_o_do_arquivo():
+    tags = {"title": "Eu Confio Em Ti", "artist": "andersontpj"}
+    assert sm.choose_tags(tags, "x.mp3", "Anderson Gustavo") == ("Eu Confio Em Ti", "Anderson Gustavo")
+    assert sm.choose_tags(tags, "x.mp3") == ("Eu Confio Em Ti", "andersontpj")
+
+
+def test_numeral_final_conta_como_mesma_musica():
+    assert sm.is_same_song("Eu Confio Em Ti 2", "Anderson Gustavo", "Eu Confio Em Ti", "Anderson Gustavo")
+    assert sm.is_same_song("Eu Confio Em Ti - 02", "Anderson Gustavo", "EU CONFIO EM TI", "anderson gustavo")
+    assert sm.is_same_song("Eu Confio Em Ti (2)", "Anderson Gustavo", "Eu Confio Em Ti 3", "Anderson Gustavo")
+    assert sm.is_same_song("Não Há Outro", "", "Nao Ha Outro", "Anderson Gustavo")
+
+
+def test_numeral_do_titulo_nao_gera_duplicada_falsa():
+    assert not sm.is_same_song("Salmo 23", "Anderson Gustavo", "Salmo 68", "Anderson Gustavo")
+    assert not sm.is_same_song("Outra Música 2", "Anderson Gustavo", "Eu Confio Em Ti", "Anderson Gustavo")
+    assert not sm.is_same_song("Eu Confio Em Ti 2", "Outro Cantor", "Eu Confio Em Ti", "Anderson Gustavo")
+
+
+def test_find_existing_acha_pelo_titulo_e_artista():
+    files = [{"path": "musicas/louvores/x.mp3", "title": "Eu Confio Em Ti", "artist": "Anderson Gustavo"}]
+    assert sm.find_existing("Eu Confio Em Ti 2", "Anderson Gustavo", files)["path"].endswith("x.mp3")
+    assert sm.find_existing("Nova Música", "Anderson Gustavo", files) is None

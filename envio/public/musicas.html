@@ -88,6 +88,10 @@
     .list li span:first-child { word-break: break-all; }
     .list li span:last-child { white-space: nowrap; color: var(--tm); }
     .list li.ok span:last-child { color: var(--ok); }
+    .list li.dup { opacity: .75; outline: 1px solid rgba(245,163,36,.45); }
+    .list li .badge { display: block; color: var(--orange); font-weight: 700; margin-top: 2px; }
+    .list li .detected { display: block; color: var(--tm); font-size: .8125rem; margin-top: 2px; }
+    input[type=text].artista { text-transform: none; letter-spacing: normal; font-size: 1rem; margin-bottom: 16px; }
     .list li.err span:last-child { color: var(--err); }
     .list li button { width: auto; margin: 0; padding: 0 4px; background: none; color: var(--tm); font: 700 1rem 'Nunito', sans-serif; }
   </style>
@@ -115,13 +119,18 @@
           <div><small>Playlist</small><strong>Louvores 24h</strong></div>
           <div><small>Enviando como</small><strong id="user-name"></strong></div>
         </div>
+        <label for="artista">Nome do artista (obrigatório)</label>
+        <input type="text" class="artista" id="artista" autocomplete="off" spellcheck="false"
+               maxlength="100" placeholder="Ex.: Anderson Gustavo" required aria-required="true">
+        <p class="hint" style="margin: -8px 0 16px;">Vale para todas as músicas deste lote e substitui o artista gravado no arquivo. Sem preencher, o envio não é liberado.</p>
         <label class="drop" id="drop">
           <input type="file" id="arquivos" multiple accept="audio/*,.mp3,.wav,.m4a,.ogg,.opus,.aac,.flac">
           <div class="icon" aria-hidden="true">🎵</div>
           <div><strong>Toque para escolher as músicas</strong></div>
           <div class="hint" id="drop-hint">Pode escolher várias de uma vez. MP3, WAV, M4A ou FLAC.</div>
         </label>
-        <p class="hint">O nome e o artista vêm das informações do arquivo. Se o arquivo não tiver, uso o nome dele: deixe no formato <strong>Artista - Nome da música</strong>.</p>
+        <p class="hint">O título vem das informações do arquivo. Se o arquivo não tiver, uso o nome dele: deixe no formato <strong>Artista - Nome da música</strong>. Música que já estiver cadastrada na rádio é avisada aqui e fica fora do envio.</p>
+        <p class="hint" id="catalogo-status" role="status"></p>
         <ul class="list" id="file-list" hidden></ul>
         <p class="hint" id="count" hidden></p>
         <div class="msg warn" id="limit-msg" role="status" hidden></div>

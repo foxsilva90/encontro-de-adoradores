@@ -9,6 +9,7 @@ export const MUSIC_PREFIX = 'musicas/';
 export const MAX_MUSIC_BYTES = 100 * 1024 * 1024;
 export const MAX_MUSICAS_POR_ENVIO = 50;
 export const MAX_NOME_LENGTH = 200;
+export const MAX_ARTISTA_LENGTH = 100;
 export const MUSIC_CONTENT_TYPES = ['audio/*', 'application/octet-stream'];
 
 const BLOB_HOST_RE = /^[a-z0-9]+\.public\.blob\.vercel-storage\.com$/;
@@ -73,4 +74,20 @@ export function parseMusicItems(list) {
     musicas.push({ url, nome });
   }
   return { musicas };
+}
+
+/**
+ * Nome do artista digitado na página (obrigatório): vale pra todas as
+ * músicas do lote e sobrescreve o artista das informações do arquivo.
+ * @returns {{artista: string} | {error: string}}
+ */
+export function parseArtista(raw) {
+  if (raw === undefined || raw === null) return { error: 'Preencha o nome do artista.' };
+  if (typeof raw !== 'string') return { error: 'Nome do artista inválido.' };
+  const artista = raw.replace(/\s+/g, ' ').trim();
+  if (!artista) return { error: 'Preencha o nome do artista.' };
+  if (artista.length > MAX_ARTISTA_LENGTH || /[\u0000-\u001f\u007f]/.test(artista)) {
+    return { error: 'Nome do artista inválido.' };
+  }
+  return { artista };
 }

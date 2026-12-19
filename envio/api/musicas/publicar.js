@@ -2,7 +2,7 @@
 // e coloca na playlist de louvores. Variáveis: CODIGOS_MUSICAS,
 // GITHUB_DISPATCH_TOKEN, GITHUB_REPO
 import { json } from '../_locutores.js';
-import { findMusicUser, loadMusicCodes, parseMusicItems } from '../_musicas.js';
+import { findMusicUser, loadMusicCodes, parseArtista, parseMusicItems } from '../_musicas.js';
 
 const WORKFLOW_FILE = 'subir-musicas.yml';
 const WORKFLOW_REF = 'main';
@@ -13,6 +13,8 @@ export async function POST(request) {
   if (!nome) return json(401, { error: 'Código não encontrado.' });
   const parsed = parseMusicItems(body.musicas);
   if (parsed.error) return json(400, { error: parsed.error });
+  const artista = parseArtista(body.artista);
+  if (artista.error) return json(400, { error: artista.error });
 
   const repo = process.env.GITHUB_REPO;
   const token = process.env.GITHUB_DISPATCH_TOKEN;
@@ -33,7 +35,7 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         ref: WORKFLOW_REF,
-        inputs: { musicas: JSON.stringify(parsed.musicas), enviado_por: nome },
+        inputs: { musicas: JSON.stringify(parsed.musicas), enviado_por: nome, artista: artista.artista },
       }),
     },
   );
