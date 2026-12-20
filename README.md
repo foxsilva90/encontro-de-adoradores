@@ -1,21 +1,21 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 20/12/2026 15:31 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 20/12/2026 20:39 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 14/12 a 20/12/2026
 
-- **Ouvintes únicos:** 20
-- **Sessões de escuta:** 33
-- **Horas ouvidas:** 9.7 h (média de 18 min por sessão)
+- **Ouvintes únicos:** 21
+- **Sessões de escuta:** 34
+- **Horas ouvidas:** 10.3 h (média de 18 min por sessão)
 - Conexões descartadas (robôs, diretórios, testes < 60s): 62
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
-| 2 | 4 | 2 | 4 | 3 | 10 | 1 |
+| 2 | 4 | 2 | 4 | 3 | 10 | 2 |
 
-**De onde ouvem:** Lanus, Buenos Aires, AR (5); Frankfurt am Main, Hesse, DE (4); Assaí, Paraná, BR (2); Madrid, Madrid, ES (2); Rio de Janeiro, Rio de Janeiro, BR (2); London, England, GB (1); Wohlen, Bern, CH (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1); Boa Vista, Roraima, BR (1); Barra da Tijuca, Rio de Janeiro, BR (1)
+**De onde ouvem:** Frankfurt am Main, Hesse, DE (5); Lanus, Buenos Aires, AR (5); Assaí, Paraná, BR (2); Madrid, Madrid, ES (2); Rio de Janeiro, Rio de Janeiro, BR (2); London, England, GB (1); Wohlen, Bern, CH (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1); Boa Vista, Roraima, BR (1); Barra da Tijuca, Rio de Janeiro, BR (1)
 
-**Como ouvem:** Celular (navegador) (9); App / player de rádio (7); Computador (navegador) (4)
+**Como ouvem:** Celular (navegador) (9); App / player de rádio (8); Computador (navegador) (4)
 
 ## Semana 07/12 a 13/12/2026
 
