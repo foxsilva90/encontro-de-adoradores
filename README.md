@@ -1,6 +1,6 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 21/12/2026 02:48 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 21/12/2026 12:39 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 21/12 a 27/12/2026
 
