@@ -1,17 +1,17 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 21/12/2026 20:04 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 22/12/2026 03:48 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 21/12 a 27/12/2026
 
 - **Ouvintes únicos:** 2
-- **Sessões de escuta:** 2
-- **Horas ouvidas:** 1.3 h (média de 39 min por sessão)
-- Conexões descartadas (robôs, diretórios, testes < 60s): 15
+- **Sessões de escuta:** 4
+- **Horas ouvidas:** 2.2 h (média de 33 min por sessão)
+- Conexões descartadas (robôs, diretórios, testes < 60s): 21
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
-| 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 **De onde ouvem:** Frankfurt am Main, Hesse, DE (1); Vila Galvão, São Paulo, BR (1)
 
