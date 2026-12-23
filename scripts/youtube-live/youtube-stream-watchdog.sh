@@ -11,12 +11,19 @@ STATE=/var/lib/youtube-stream-watchdog/state
 HC_URL_FILE=/etc/youtube-stream-hc.url
 MIN_BYTES_PER_MIN=5000000
 STARTUP_GRACE_SECONDS=90
+LIVE_CHECK=/usr/local/bin/youtube-live-check.sh
 
 mkdir -p "$(dirname "$STATE")"
 
 hc_ping() {
   [ -s "$HC_URL_FILE" ] || return 0
   curl -fsS -m 10 --retry 3 "$(cat "$HC_URL_FILE")" >/dev/null 2>&1
+}
+
+# Marca o check como "down": o healthchecks manda e-mail na mudança de estado.
+hc_fail() {
+  [ -s "$HC_URL_FILE" ] || return 0
+  curl -fsS -m 10 --retry 3 --data-raw "$1" "$(cat "$HC_URL_FILE")/fail" >/dev/null 2>&1
 }
 
 restart_stream() {
@@ -62,6 +69,12 @@ per_min=$(( (acked - last_acked) * 60 / elapsed ))
 
 if [ "$per_min" -lt "$MIN_BYTES_PER_MIN" ]; then
   restart_stream "travado: YouTube confirmou ${per_min} bytes/min (min ${MIN_BYTES_PER_MIN})"
+fi
+
+# Envio ok, mas a live pode ter sido encerrada ou deixado de ser pública.
+if [ -x "$LIVE_CHECK" ] && ! "$LIVE_CHECK"; then
+  hc_fail "A VPS esta enviando, mas a live nao aparece no canal do YouTube. Confira no Studio se ela esta Publica e iniciada."
+  exit 0
 fi
 
 hc_ping
