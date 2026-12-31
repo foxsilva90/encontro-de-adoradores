@@ -1,21 +1,21 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 30/12/2026 22:06 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 31/12/2026 06:31 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 28/12 a 03/01/2027
 
-- **Ouvintes únicos:** 6
-- **Sessões de escuta:** 12
-- **Horas ouvidas:** 5.5 h (média de 28 min por sessão)
-- Conexões descartadas (robôs, diretórios, testes < 60s): 41
+- **Ouvintes únicos:** 7
+- **Sessões de escuta:** 14
+- **Horas ouvidas:** 6.4 h (média de 28 min por sessão)
+- Conexões descartadas (robôs, diretórios, testes < 60s): 44
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
-| 3 | 5 | 1 | 0 | 0 | 0 | 0 |
+| 3 | 5 | 1 | 2 | 0 | 0 | 0 |
 
-**De onde ouvem:** Madrid, Madrid, ES (2); London, England, GB (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1); Buritizeiro, Minas Gerais, BR (1); Albacete, Castille-La Mancha, ES (1)
+**De onde ouvem:** Madrid, Madrid, ES (2); London, England, GB (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1); Buritizeiro, Minas Gerais, BR (1); Albacete, Castille-La Mancha, ES (1); Itanagra, Bahia, BR (1)
 
-**Como ouvem:** App / player de rádio (3); Computador (navegador) (2); Celular (navegador) (1)
+**Como ouvem:** App / player de rádio (4); Computador (navegador) (2); Celular (navegador) (1)
 
 ## Semana 21/12 a 27/12/2026
 
