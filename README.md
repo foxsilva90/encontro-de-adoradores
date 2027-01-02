@@ -1,17 +1,17 @@
 # Ouvintes da Rádio Encontro de Adoradores
 
-_Atualizado em 01/01/2027 20:47 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
+_Atualizado em 02/01/2027 03:36 (Brasília). Ouvinte único = mesmo aparelho/conexão contado uma vez por semana._
 
 ## Semana 28/12 a 03/01/2027
 
 - **Ouvintes únicos:** 11
-- **Sessões de escuta:** 22
-- **Horas ouvidas:** 9.0 h (média de 25 min por sessão)
+- **Sessões de escuta:** 23
+- **Horas ouvidas:** 9.6 h (média de 25 min por sessão)
 - Conexões descartadas (robôs, diretórios, testes < 60s): 58
 
 | seg | ter | qua | qui | sex | sáb | dom |
 |---|---|---|---|---|---|---|
-| 3 | 5 | 1 | 2 | 5 | 0 | 0 |
+| 3 | 5 | 1 | 2 | 5 | 1 | 0 |
 
 **De onde ouvem:** Madrid, Madrid, ES (2); Itanagra, Bahia, BR (2); Bangkok, Bangkok, TH (2); London, England, GB (1); Frankfurt am Main (Innenstadt I), Hesse, DE (1); Buritizeiro, Minas Gerais, BR (1); Albacete, Castille-La Mancha, ES (1); Barra da Tijuca, Rio de Janeiro, BR (1)
 
